@@ -1,0 +1,21 @@
+@baseUrl = http://localhost:5000
+
+### 1. Register New User
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Aqarmap Client",
+  "email": "client.demo@aqarmap.com",
+  "password": "Password123!",
+  "phoneNumber": "01012345678"
+}
+
+### 2. Login Existing User
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "client.demo@aqarmap.com",
+  "password": "Password123!"
+}
