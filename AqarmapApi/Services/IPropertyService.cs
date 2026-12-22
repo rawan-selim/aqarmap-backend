@@ -12,6 +12,7 @@ public interface IPropertyService
         decimal? minPrice,
         decimal? maxPrice,
         PropertyStatus? status,
+        int? bedrooms,
         int pageNumber = 1,
         int pageSize = 8);
 

@@ -25,6 +25,8 @@ public class AppointmentService : IAppointmentService
         if (property.Status == PropertyStatus.Rented)
             throw new InvalidOperationException("Cannot book an appointment for a rented property.");
 
+if (dto.AppointmentDate.ToUniversalTime() <= DateTime.UtcNow)
+    throw new InvalidOperationException("Appointment date must be in the future.");
         var appointment = new ViewingAppointment
         {
             PropertyId = dto.PropertyId,

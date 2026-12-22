@@ -21,6 +21,7 @@ public class PropertyService : IPropertyService
         decimal? minPrice,
         decimal? maxPrice,
         PropertyStatus? status,
+        int? bedrooms,
         int pageNumber = 1,
         int pageSize = 9)
     {
@@ -52,7 +53,8 @@ public class PropertyService : IPropertyService
 
         if (status.HasValue)
             query = query.Where(p => p.Status == status.Value);
-
+if (bedrooms.HasValue)
+    query = query.Where(p => p.Bedrooms == bedrooms.Value);
         var totalCount = await query.CountAsync();
 
         var items = await query

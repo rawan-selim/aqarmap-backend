@@ -23,11 +23,12 @@ public class PropertiesController : ControllerBase
         [FromQuery] decimal? minPrice,
         [FromQuery] decimal? maxPrice,
         [FromQuery] PropertyStatus? status,
+        [FromQuery] int? bedrooms,
         [FromQuery] int pageNumber = 1,
         [FromQuery] int pageSize = 8)
     {
         var result = await _propertyService.GetPropertiesAsync(
-            search, location, minPrice, maxPrice, status, pageNumber, pageSize);
+            search, location, minPrice, maxPrice, status,bedrooms, pageNumber, pageSize);
         return Ok(result);
     }
 
