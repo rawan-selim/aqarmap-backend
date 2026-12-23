@@ -71,7 +71,8 @@ public class AdminService : IAdminService
             Title = dto.Title.Trim(),
             Description = dto.Description.Trim(),
             Price = dto.Price,
-            Location = dto.Location.Trim(),
+            City = dto.City.Trim(),
+Neighborhood = dto.Neighborhood.Trim(),
             Area = dto.Area,
             Bedrooms = dto.Bedrooms,
             Bathrooms = dto.Bathrooms,
@@ -94,7 +95,8 @@ public class AdminService : IAdminService
         property.Title = dto.Title.Trim();
         property.Description = dto.Description.Trim();
         property.Price = dto.Price;
-        property.Location = dto.Location.Trim();
+        property.City = dto.City.Trim();
+property.Neighborhood = dto.Neighborhood.Trim();
         property.Area = dto.Area;
         property.Bedrooms = dto.Bedrooms;
         property.Bathrooms = dto.Bathrooms;
@@ -147,8 +149,9 @@ public class AdminService : IAdminService
                 ClientPhone = a.User.PhoneNumber,
                 PropertyId = a.PropertyId,
                 PropertyTitle = a.Property.Title,
-                PropertyLocation = a.Property.Location,
-                AppointmentDate = a.AppointmentDate,
+                PropertyLocation = a.Property.Neighborhood + ", " + a.Property.City,
+                PreferredDate = a.PreferredDate,
+                TimeSlot = a.TimeSlot,
                 Notes = a.Notes,
                 Status = a.Status,
                 CreatedAt = a.CreatedAt
@@ -177,8 +180,9 @@ public class AdminService : IAdminService
             ClientPhone = appointment.User.PhoneNumber,
             PropertyId = appointment.PropertyId,
             PropertyTitle = appointment.Property.Title,
-            PropertyLocation = appointment.Property.Location,
-            AppointmentDate = appointment.AppointmentDate,
+            PropertyLocation = appointment.Property.Neighborhood + ", " + appointment.Property.City,
+            PreferredDate = appointment.PreferredDate,
+            TimeSlot = appointment.TimeSlot,
             Notes = appointment.Notes,
             Status = appointment.Status,
             CreatedAt = appointment.CreatedAt
@@ -228,7 +232,8 @@ public class AdminService : IAdminService
         Title = p.Title,
         Description = p.Description,
         Price = p.Price,
-        Location = p.Location,
+        City = p.City,
+Neighborhood = p.Neighborhood,
         Area = p.Area,
         Bedrooms = p.Bedrooms,
         Bathrooms = p.Bathrooms,

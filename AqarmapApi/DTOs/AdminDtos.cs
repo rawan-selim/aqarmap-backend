@@ -16,8 +16,10 @@ public class CreatePropertyDto
     [Range(0.01, double.MaxValue)]
     public decimal Price { get; set; }
 
-    [Required]
-    public string Location { get; set; } = string.Empty;
+[Required]
+public string City { get; set; } = string.Empty;
+[Required]
+public string Neighborhood { get; set; } = string.Empty;
 
     [Range(1, double.MaxValue)]
     public double Area { get; set; }
@@ -53,7 +55,8 @@ public class PropertyResponseDto
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public decimal Price { get; set; }
-    public string Location { get; set; } = string.Empty;
+    public string City { get; set; } = string.Empty;
+public string Neighborhood { get; set; } = string.Empty;
     public double Area { get; set; }
     public int Bedrooms { get; set; }
     public int Bathrooms { get; set; }
@@ -72,7 +75,8 @@ public class AdminAppointmentDto
     public int PropertyId { get; set; }
     public string PropertyTitle { get; set; } = string.Empty;
     public string PropertyLocation { get; set; } = string.Empty;
-    public DateTime AppointmentDate { get; set; }
+  public DateOnly PreferredDate { get; set; }
+public string TimeSlot { get; set; } = string.Empty;
     public string? Notes { get; set; }
     public AppointmentStatus Status { get; set; }
     public DateTime CreatedAt { get; set; }
