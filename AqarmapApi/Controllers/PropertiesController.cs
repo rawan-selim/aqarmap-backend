@@ -19,7 +19,8 @@ public class PropertiesController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetAll(
         [FromQuery] string? search,
-        [FromQuery] string? location,
+        [FromQuery] string? city,
+        [FromQuery] string? neighborhood,
         [FromQuery] decimal? minPrice,
         [FromQuery] decimal? maxPrice,
         [FromQuery] PropertyStatus? status,
@@ -28,7 +29,7 @@ public class PropertiesController : ControllerBase
         [FromQuery] int pageSize = 8)
     {
         var result = await _propertyService.GetPropertiesAsync(
-            search, location, minPrice, maxPrice, status,bedrooms, pageNumber, pageSize);
+            search, city, neighborhood, minPrice, maxPrice, status, bedrooms, pageNumber, pageSize);
         return Ok(result);
     }
 

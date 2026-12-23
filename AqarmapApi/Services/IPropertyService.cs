@@ -8,7 +8,8 @@ public interface IPropertyService
 {
     Task<PagedResultDto<PropertyListItemDto>> GetPropertiesAsync(
         string? search,
-        string? location,
+        string? city,
+        string? neighborhood,
         decimal? minPrice,
         decimal? maxPrice,
         PropertyStatus? status,

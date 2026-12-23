@@ -9,7 +9,9 @@ public class CreateAppointmentDto
     public int PropertyId { get; set; }
 
     [Required]
-    public DateTime AppointmentDate { get; set; }
+    public DateOnly PreferredDate { get; set; }
+    [Required]
+    public string TimeSlot { get; set; } = string.Empty;
 
     [MaxLength(500)]
     public string? Notes { get; set; }
