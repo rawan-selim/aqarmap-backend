@@ -17,7 +17,8 @@ public class PropertyService : IPropertyService
 
     public async Task<PagedResultDto<PropertyListItemDto>> GetPropertiesAsync(
         string? search,
-        string? location,
+        string? city,
+        string? neighborhood,
         decimal? minPrice,
         decimal? maxPrice,
         PropertyStatus? status,
@@ -35,14 +36,21 @@ public class PropertyService : IPropertyService
             var term = search.Trim().ToLower();
             query = query.Where(p =>
                 p.Title.ToLower().Contains(term) ||
-                p.Location.ToLower().Contains(term) ||
+                p.City.ToLower().Contains(term) ||
+                p.Neighborhood.ToLower().Contains(term) ||
                 p.Description.ToLower().Contains(term));
         }
 
-        if (!string.IsNullOrWhiteSpace(location))
+        if (!string.IsNullOrWhiteSpace(city))
         {
-            var locTerm = location.Trim().ToLower();
-            query = query.Where(p => p.Location.ToLower().Contains(locTerm));
+            var cityTerm = city.Trim().ToLower();
+            query = query.Where(p => p.City.ToLower().Contains(cityTerm));
+        }
+
+        if (!string.IsNullOrWhiteSpace(neighborhood))
+        {
+            var neighborhoodTerm = neighborhood.Trim().ToLower();
+            query = query.Where(p => p.Neighborhood.ToLower().Contains(neighborhoodTerm));
         }
 
         if (minPrice.HasValue)
@@ -53,8 +61,10 @@ public class PropertyService : IPropertyService
 
         if (status.HasValue)
             query = query.Where(p => p.Status == status.Value);
-if (bedrooms.HasValue)
-    query = query.Where(p => p.Bedrooms == bedrooms.Value);
+
+        if (bedrooms.HasValue)
+            query = query.Where(p => p.Bedrooms == bedrooms.Value);
+
         var totalCount = await query.CountAsync();
 
         var items = await query
@@ -65,7 +75,8 @@ if (bedrooms.HasValue)
             {
                 Id = p.Id,
                 Title = p.Title,
-                Location = p.Location,
+                City = p.City,
+                Neighborhood = p.Neighborhood,
                 Price = p.Price,
                 Status = p.Status,
                 ImageUrl = p.ImageUrl,
@@ -93,7 +104,8 @@ if (bedrooms.HasValue)
                 Id = p.Id,
                 Title = p.Title,
                 Description = p.Description,
-                Location = p.Location,
+                City = p.City,
+                Neighborhood = p.Neighborhood,
                 Price = p.Price,
                 Bedrooms = p.Bedrooms,
                 Bathrooms = p.Bathrooms,

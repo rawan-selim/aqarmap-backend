@@ -9,7 +9,8 @@ public class AppointmentResponseDto
     public int PropertyId { get; set; }
     public string PropertyTitle { get; set; } = string.Empty;
     public string PropertyLocation { get; set; } = string.Empty;
-    public DateTime AppointmentDate { get; set; }
+    public DateOnly PreferredDate { get; set; }
+    public string TimeSlot { get; set; } = string.Empty;
     public AppointmentStatus Status { get; set; }
     public string? Notes { get; set; }
     public DateTime CreatedAt { get; set; }

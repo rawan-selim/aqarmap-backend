@@ -1,8 +1,9 @@
 using AqarmapApi.Data;
 using AqarmapApi.DTOs.Reviews;
+using AqarmapApi.Enums;
 using AqarmapApi.Models;
 using Microsoft.EntityFrameworkCore;
-using AqarmapApi.Enums;
+
 namespace AqarmapApi.Services;
 
 public class ReviewService : IReviewService
@@ -37,12 +38,14 @@ public class ReviewService : IReviewService
         var propertyExists = await _context.Properties.AnyAsync(p => p.Id == dto.PropertyId);
         if (!propertyExists)
             throw new KeyNotFoundException("Property not found.");
+
         var hasConfirmedViewing = await _context.ViewingAppointments.AnyAsync(a =>
-    a.UserId == userId &&
-    a.PropertyId == dto.PropertyId &&
-    a.Status == AppointmentStatus.Confirmed);
-if (!hasConfirmedViewing)
-    throw new InvalidOperationException("You can review only after a confirmed viewing appointment.");
+            a.UserId == userId &&
+            a.PropertyId == dto.PropertyId &&
+            a.Status == AppointmentStatus.Confirmed);
+        if (!hasConfirmedViewing)
+            throw new InvalidOperationException("You can review only after a confirmed viewing appointment.");
+
         var review = new Review
         {
             PropertyId = dto.PropertyId,

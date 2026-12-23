@@ -10,6 +10,8 @@ namespace AqarmapApi.Services;
 public class AppointmentService : IAppointmentService
 {
     private readonly AppDbContext _context;
+    private static readonly string[] TimeSlots =
+        ["10:00 - 11:00", "12:00 - 13:00", "14:00 - 15:00", "16:00 - 17:00", "18:00 - 19:00"];
 
     public AppointmentService(AppDbContext context)
     {
@@ -25,13 +27,18 @@ public class AppointmentService : IAppointmentService
         if (property.Status == PropertyStatus.Rented)
             throw new InvalidOperationException("Cannot book an appointment for a rented property.");
 
-if (dto.AppointmentDate.ToUniversalTime() <= DateTime.UtcNow)
-    throw new InvalidOperationException("Appointment date must be in the future.");
+        if (dto.PreferredDate <= DateOnly.FromDateTime(DateTime.Today))
+            throw new InvalidOperationException("Please choose a date starting from tomorrow.");
+
+        if (!TimeSlots.Contains(dto.TimeSlot))
+            throw new InvalidOperationException("Invalid time slot.");
+
         var appointment = new ViewingAppointment
         {
             PropertyId = dto.PropertyId,
             UserId = userId,
-            AppointmentDate = DateTime.SpecifyKind(dto.AppointmentDate, DateTimeKind.Utc),
+            PreferredDate = dto.PreferredDate,
+            TimeSlot = dto.TimeSlot,
             Notes = dto.Notes,
             Status = AppointmentStatus.Pending,
             CreatedAt = DateTime.UtcNow
@@ -45,8 +52,9 @@ if (dto.AppointmentDate.ToUniversalTime() <= DateTime.UtcNow)
             Id = appointment.Id,
             PropertyId = property.Id,
             PropertyTitle = property.Title,
-            PropertyLocation = property.Location,
-            AppointmentDate = appointment.AppointmentDate,
+            PropertyLocation = property.Neighborhood + ", " + property.City,
+            PreferredDate = appointment.PreferredDate,
+            TimeSlot = appointment.TimeSlot,
             Status = appointment.Status,
             Notes = appointment.Notes,
             CreatedAt = appointment.CreatedAt
@@ -59,14 +67,15 @@ if (dto.AppointmentDate.ToUniversalTime() <= DateTime.UtcNow)
         return await _context.ViewingAppointments
             .AsNoTracking()
             .Where(a => a.UserId == userId)
-            .OrderByDescending(a => a.AppointmentDate)
+            .OrderByDescending(a => a.PreferredDate)
             .Select(a => new AppointmentResponseDto
             {
                 Id = a.Id,
                 PropertyId = a.PropertyId,
                 PropertyTitle = a.Property != null ? a.Property.Title : string.Empty,
-                PropertyLocation = a.Property != null ? a.Property.Location : string.Empty,
-                AppointmentDate = a.AppointmentDate,
+                PropertyLocation = a.Property != null ? a.Property.Neighborhood + ", " + a.Property.City : string.Empty,
+                PreferredDate = a.PreferredDate,
+                TimeSlot = a.TimeSlot,
                 Status = a.Status,
                 Notes = a.Notes,
                 CreatedAt = a.CreatedAt
